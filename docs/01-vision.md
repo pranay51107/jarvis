@@ -1,12 +1,9 @@
 # Vision Document
 
-Project: JARVIS
-
-Version: 0.1
-
-Status: Draft
-
-Author: Krishna Pranay Danda
+**Project:** JARVIS  
+**Version:** 0.2  
+**Status:** Draft – Technology Migration  
+**Author:** Krishna Pranay Danda
 
 ---
 
@@ -43,31 +40,21 @@ User data belongs to the user.
 
 JARVIS should process data locally whenever possible.
 
----
-
 ## Safety First
 
 JARVIS must never perform dangerous operations without explicit user permission.
-
----
 
 ## Modularity
 
 Every subsystem should be independent and replaceable.
 
----
-
 ## Transparency
 
 JARVIS should explain why it performed an action whenever appropriate.
 
----
-
 ## Continuous Learning
 
 JARVIS should continuously improve its usefulness by remembering preferences, conversations, and feedback.
-
----
 
 ## Human-Centered Design
 
@@ -94,14 +81,15 @@ The ultimate objective is to develop JARVIS into a complete AI operating system 
 
 # Current Phase
 
-Phase 0
-
-Architecture Design
+**Phase 0 – Architecture Design and Technology Migration**
 
 Current Focus:
 
 - Requirements
 - System Architecture
-- Backend Design
+- MERN Backend Design
+- Frontend Design
 - AI Service Design
 - Database Design
+- Service Communication
+- System Integration
