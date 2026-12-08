@@ -1,8 +1,5 @@
 # AI Services Architecture
 
-**Version:** 0.1  
-**Status:** Draft – Technology Migration
-
 ## Purpose
 
 The AI Service is the intelligence layer of JARVIS.
