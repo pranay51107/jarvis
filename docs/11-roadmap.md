@@ -4,11 +4,9 @@
 
 This roadmap defines the long-term development strategy for JARVIS.
 
-The project is divided into milestones, where each milestone delivers a usable,
-testable, and stable version of the system.
+The project is divided into milestones, where each milestone delivers a usable, testable, and stable version of the system.
 
-The roadmap focuses on incremental development rather than building every feature
-at once.
+The roadmap focuses on incremental development rather than building every feature at once.
 
 ---
 
@@ -22,6 +20,7 @@ Each milestone should:
 - Improve the previous version.
 - Avoid unnecessary complexity.
 - Build a solid foundation for future features.
+- Follow the Learn → Understand → Implement → Test → Integrate → Deploy process.
 
 ---
 
@@ -33,19 +32,18 @@ Build the foundation of JARVIS.
 
 ### Objectives
 
-- Backend architecture
-- Frontend architecture
+- Backend architecture using Node.js and Express.js
+- Frontend architecture using React
 - REST APIs
 - Core request processing
 - AI integration
-- Database integration
+- MongoDB integration
 - Basic chat interface
 - Basic memory system
 
 ### Deliverable
 
-A functional AI assistant capable of understanding requests,
-maintaining conversations, and executing basic commands.
+A functional AI assistant capable of understanding requests, maintaining conversations, and executing basic commands through validated tools.
 
 ---
 
@@ -85,7 +83,7 @@ Allow JARVIS to interact with the computer.
 
 ### Deliverable
 
-JARVIS can perform useful desktop tasks.
+JARVIS can perform useful desktop tasks through controlled and validated tool execution.
 
 ---
 
@@ -108,8 +106,7 @@ Transform JARVIS into an operating system companion.
 
 ### Deliverable
 
-JARVIS becomes an intelligent background service instead of
-a traditional application.
+JARVIS becomes an intelligent background service instead of a traditional application.
 
 ---
 
@@ -188,7 +185,7 @@ Reduce repetitive work.
 
 ### Deliverable
 
-JARVIS performs recurring tasks automatically.
+JARVIS performs recurring tasks automatically under user-defined permissions and policies.
 
 ---
 
@@ -227,8 +224,7 @@ Expand beyond the computer.
 
 ### Deliverable
 
-JARVIS becomes an intelligent ecosystem rather than
-a desktop assistant.
+JARVIS becomes an intelligent ecosystem rather than a desktop assistant.
 
 ---
 
@@ -241,6 +237,7 @@ Development should always prioritize:
 - Security over convenience
 - Scalability over shortcuts
 - Architecture before implementation
+- Understanding before coding
 
 ---
 
@@ -248,9 +245,7 @@ Development should always prioritize:
 
 The ultimate goal is not to create another chatbot.
 
-The goal is to build an intelligent operating system companion that
-understands the user's environment, assists proactively, learns continuously,
-and integrates naturally into everyday computing.
+The goal is to build an intelligent operating system companion that understands the user's environment, assists proactively, learns continuously, and integrates naturally into everyday computing.
 
 ---
 
@@ -261,7 +256,7 @@ JARVIS should eventually:
 - Understand natural language.
 - Remember important information.
 - Interact with the operating system.
-- Perform tasks autonomously.
+- Perform tasks autonomously within authorized boundaries.
 - Recover from failures.
 - Operate continuously.
 - Feel like a natural part of the user's digital environment.
@@ -270,8 +265,6 @@ JARVIS should eventually:
 
 # Summary
 
-The roadmap provides a structured path from a simple AI assistant to a
-persistent, context-aware operating system companion.
+The roadmap provides a structured path from a simple AI assistant to a persistent, context-aware operating system companion.
 
-Each milestone builds upon the previous one while maintaining a stable,
-working product throughout the project's evolution.
+Each milestone builds upon the previous one while maintaining a stable, working product throughout the project's evolution.</Writing
