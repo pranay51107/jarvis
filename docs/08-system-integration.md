@@ -2,15 +2,13 @@
 
 ## Purpose
 
-JARVIS is designed to function as an intelligent operating system companion rather
-than a standalone application.
+JARVIS is designed to function as an intelligent operating system companion rather than a standalone application.
 
-Instead of requiring the user to open an application for every interaction,
-JARVIS remains active in the background and integrates naturally with the operating
-system.
+Instead of requiring the user to open an application for every interaction, JARVIS remains active in the background and integrates naturally with the operating system.
 
-The goal is to make JARVIS feel like a native part of the system rather than an
-external program.
+The goal is to make JARVIS feel like a native part of the system rather than an external program.
+
+The initial application architecture uses React for the frontend and Node.js with Express.js for the backend. A separate System Integration Layer provides the capabilities required to interact with the operating system.
 
 ---
 
@@ -20,9 +18,7 @@ Traditional AI assistants are application-centric.
 
 JARVIS is environment-centric.
 
-Rather than waiting for commands, JARVIS continuously understands the current
-state of the operating system and provides intelligent assistance whenever
-appropriate.
+Rather than waiting for commands, JARVIS continuously understands the current state of the operating system and provides intelligent assistance whenever appropriate.
 
 This enables contextual assistance instead of purely reactive conversations.
 
@@ -30,7 +26,7 @@ This enables contextual assistance instead of purely reactive conversations.
 
 # High-Level Architecture
 
-```
+```text
                  Operating System
                         │
         ┌───────────────┼───────────────┐
@@ -45,6 +41,7 @@ This enables contextual assistance instead of purely reactive conversations.
                         │
                         ▼
                      Core Engine
+                 (Node.js Backend)
                         │
         ┌───────────────┼───────────────┐
         ▼               ▼               ▼
@@ -54,15 +51,18 @@ This enables contextual assistance instead of purely reactive conversations.
               Notification Manager
                         │
                         ▼
-                     User
+                      User
 ```
+
+The System Integration Layer communicates with the Core through defined interfaces.
+
+Its implementation may use Node.js capabilities and additional platform-specific technologies when required.
 
 ---
 
 # Responsibilities
 
-The System Integration Layer is responsible for observing the operating system
-and forwarding relevant events to the Core.
+The System Integration Layer is responsible for observing the operating system and forwarding relevant events to the Core.
 
 It does not perform AI reasoning or business logic.
 
@@ -118,6 +118,8 @@ Possible future capabilities:
 - Summarize copied text
 - Translate copied content
 - Save important snippets
+
+Clipboard access should follow user-defined privacy settings.
 
 ---
 
@@ -199,7 +201,7 @@ Possible functions:
 
 Every operating system event follows the same processing pipeline.
 
-```
+```text
 Operating System Event
 
 ↓
@@ -223,6 +225,8 @@ Action
 Notification
 ```
 
+The System Integration Layer collects events and passes relevant information to the Core. The Core determines how each event should be handled.
+
 ---
 
 # Example Workflow
@@ -231,7 +235,7 @@ Notification
 
 Visual Studio Code crashes.
 
-```
+```text
 VS Code Crash
 
 ↓
@@ -265,7 +269,7 @@ Notification Manager
 
 Battery reaches 15%.
 
-```
+```text
 Battery Event
 
 ↓
@@ -301,7 +305,7 @@ Based on your current workload, approximately 15 minutes of battery life remain.
 
 User copies Java code.
 
-```
+```text
 Clipboard Changed
 
 ↓
@@ -351,6 +355,8 @@ Context may include:
 
 This enables proactive rather than reactive assistance.
 
+The System Integration Layer collects relevant system context, while the Core manages how that context is supplied to other services.
+
 ---
 
 # Non-Intrusive Assistance
@@ -364,6 +370,8 @@ Notifications should only appear when:
 - The user explicitly requests interaction.
 
 The user always remains in control.
+
+Monitoring and access to sensitive system information should follow user-defined permissions and privacy settings.
 
 ---
 
@@ -388,6 +396,6 @@ JARVIS is not designed as a standalone application.
 
 It is designed as a persistent operating system companion.
 
-The System Integration Layer enables JARVIS to understand the user's computing
-environment, allowing it to provide intelligent, context-aware assistance while
-remaining seamlessly integrated into the operating system.
+The System Integration Layer enables JARVIS to understand the user's computing environment, allowing it to provide intelligent, context-aware assistance while remaining seamlessly integrated into the operating system.
+
+The Node.js backend coordinates application logic, while the System Integration Layer provides operating-system interaction capabilities through defined interfaces.
