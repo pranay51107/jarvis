@@ -1,14 +1,17 @@
 # Backend Architecture
 
-## Purpose
+**Project:** JARVIS  
+**Version:** 0.1  
+**Status:** Draft – Technology Migration  
+**Author:** Krishna Pranay Danda
 
-The backend is the brain of JARVIS. It receives requests from the frontend,
-understands the user's intent, coordinates different modules, executes workflows,
-and returns the final response.
+---
 
-The backend follows a modular architecture where every module has a single,
-well-defined responsibility. This makes the system scalable, maintainable,
-and easy to extend in the future.
+# Purpose
+
+The backend is the brain of JARVIS. It receives requests from the frontend, understands the user's intent, coordinates different modules, executes workflows, and returns the final response.
+
+The backend follows a modular architecture using Node.js and Express.js, where every module has a single, well-defined responsibility. This makes the system scalable, maintainable, and easy to extend in the future.
 
 ---
 
@@ -23,19 +26,18 @@ The architecture is based on the following principles:
 - Fault Tolerance
 - Future Scalability
 
-Every module should focus only on its own responsibility and should never
-perform another module's work.
+Every module should focus only on its own responsibility and should never perform another module's work.
 
-# High Level Architecture
+# High-Level Architecture
 
-```
+```text
                 User
                   │
                   ▼
             React Frontend
                   │
                   ▼
-               Backend
+          Node.js + Express
                   │
                   ▼
                Core Module
@@ -45,19 +47,25 @@ perform another module's work.
       Memory     AI       Tool Manager
         │                    │
         ▼                    ▼
-    Database             Operating System
+    MongoDB              Operating System
 
 
 The Core acts as the orchestration layer between the frontend and all backend
 modules.
 
 The user never directly communicates with individual modules.
+```
+
+**Backend Technology:**
+- Node.js – JavaScript runtime
+- Express.js – Backend framework
+- MongoDB – Database
 
 ---
 
 # Backend Modules
 
-
+```text
 backend/
 │
 ├── core/
@@ -69,7 +77,7 @@ backend/
 ├── database/
 ├── background/      (Future)
 └── config/
-
+```
 
 ---
 
@@ -90,6 +98,7 @@ Responsibilities:
 - Build responses
 
 The Core never performs AI reasoning, memory storage, or tool execution.
+
 It only coordinates those modules.
 
 ---
@@ -101,11 +110,13 @@ Responsible only for reasoning.
 Responsibilities:
 
 - Intent understanding
-- Natural language processing
+- Natural Language Processing
 - Response generation
 - Reasoning
 
 AI should never directly execute tools or modify the database.
+
+It communicates with the configured AI runtime, initially planned to use Ollama.
 
 ---
 
@@ -121,6 +132,8 @@ Responsibilities:
 - Update memories
 - Delete memories
 
+The Memory module uses the database layer for persistence.
+
 ---
 
 ## Planner
@@ -129,7 +142,8 @@ Responsible for planning complex tasks.
 
 Example:
 
-User:
+**User:**
+
 "Book a flight and email me the ticket."
 
 Planner creates an execution plan before the Core executes it.
@@ -171,9 +185,11 @@ Responsibilities:
 
 - Store data
 - Retrieve data
-- Transactions
+- Manage database operations
 
 No business logic exists here.
+
+**Technology:** MongoDB
 
 ---
 
@@ -200,7 +216,7 @@ These services will be introduced in future versions of JARVIS.
 
 The Core is divided into several internal components.
 
-```
+```text
 Core
 │
 ├── Request Manager
@@ -265,7 +281,7 @@ Responsible for:
 
 # Workflow Design
 
-Example:
+**Example:**
 
 User:
 
@@ -319,8 +335,6 @@ Future versions will introduce Background Services including:
 - Smart Device Integration
 - Predictive Health Monitoring
 
-These modules are intentionally separated from the Core to reduce complexity
-and improve maintainability.
+These modules are intentionally separated from the Core to reduce complexity and improve maintainability.
 
-The architecture should evolve by adding new modules rather than modifying
-existing ones.
+The architecture should evolve by adding new modules rather than modifying existing ones.
