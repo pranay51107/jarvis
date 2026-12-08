@@ -1,7 +1,7 @@
 # Software Requirements Specification (SRS)
 
 **Project:** JARVIS  
-**Version:** 0.2  
+**Version:** 0.1  
 **Status:** Draft – Technology Migration  
 **Author:** Krishna Pranay Danda
 
