@@ -1,8 +1,5 @@
 # Database Design
 
-**Version:** 0.1  
-**Status:** Draft – Technology Migration
-
 ## Purpose
 
 The database serves as the persistent storage layer of JARVIS.
