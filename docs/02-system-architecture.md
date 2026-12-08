@@ -46,7 +46,7 @@ The architecture is designed with the following objectives:
             React Frontend
                    │
                    ▼
-          Spring Boot Backend
+          node+express Backend
                    │
         ┌──────────┼────────────┐
         ▼          ▼            ▼
