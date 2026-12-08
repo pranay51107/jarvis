@@ -2,14 +2,11 @@
 
 ## Purpose
 
-This document records the major architectural decisions made during the design
-of JARVIS.
+This document records the major architectural decisions made during the design of JARVIS.
 
-Unlike implementation details, these decisions represent the long-term
-principles that guide the evolution of the system.
+Unlike implementation details, these decisions represent the long-term principles that guide the evolution of the system.
 
-Every major architectural change should align with these principles or clearly
-justify why it deviates from them.
+Every major architectural change should align with these principles or clearly justify why it deviates from them.
 
 ---
 
@@ -19,13 +16,11 @@ justify why it deviates from them.
 
 ### Decision
 
-JARVIS is designed as a persistent operating system companion rather than a
-traditional desktop application.
+JARVIS is designed as a persistent operating system companion rather than a traditional desktop application.
 
 ### Reason
 
-The goal is to provide continuous, context-aware assistance without requiring
-the user to manually launch the application.
+The goal is to provide continuous, context-aware assistance without requiring the user to manually launch the application.
 
 ### Benefits
 
@@ -50,8 +45,7 @@ The Tool Manager executes actions.
 
 ### Reason
 
-Separating reasoning from execution improves security, reliability, and
-maintainability.
+Separating reasoning from execution improves security, reliability, and maintainability.
 
 ### Principle
 
@@ -71,7 +65,7 @@ Tools execute.
 
 The Core acts as the central orchestrator of the system.
 
-Services do not communicate directly with one another.
+Services communicate through well-defined interfaces, with the Core coordinating workflows between them.
 
 ### Reason
 
@@ -151,8 +145,7 @@ Context enables intelligent and relevant assistance.
 
 ### Decision
 
-JARVIS may provide assistance proactively but should avoid interrupting the user
-without meaningful reason.
+JARVIS may provide assistance proactively but should avoid interrupting the user without meaningful reason.
 
 ### Examples
 
@@ -180,8 +173,7 @@ Helpful, not distracting.
 
 ### Decision
 
-A feature should not be implemented before its architectural responsibility is
-understood.
+A feature should not be implemented before its architectural responsibility is understood.
 
 ### Reason
 
@@ -203,13 +195,11 @@ Implement last.
 
 ### Decision
 
-Folders and modules are created only after their responsibilities are clearly
-defined.
+Folders and modules are created only after their responsibilities are clearly defined.
 
 ### Reason
 
-The project should evolve through architectural discovery rather than
-speculative organization.
+The project should evolve through architectural discovery rather than speculative organization.
 
 ### Principle
 
@@ -300,9 +290,7 @@ No AI decision should bypass validation.
 
 The user always has final authority over JARVIS.
 
-JARVIS may recommend actions, automate approved workflows, and recover from
-failures, but it should never take irreversible actions without appropriate
-authorization.
+JARVIS may recommend actions, automate approved workflows, and recover from failures, but it should never take irreversible actions without appropriate authorization.
 
 ### Reason
 
@@ -314,9 +302,7 @@ Trust is built through transparency and user control.
 
 The guiding philosophy of JARVIS is:
 
-> Build an intelligent operating system companion that understands context,
-> assists naturally, operates continuously, and remains secure, reliable,
-> and respectful of user control.
+> Build an intelligent operating system companion that understands context, assists naturally, operates continuously, and remains secure, reliable, and respectful of user control.
 
 Every future design decision should reinforce this philosophy.
 
@@ -324,8 +310,6 @@ Every future design decision should reinforce this philosophy.
 
 # Summary
 
-The architecture of JARVIS is guided by principles rather than individual
-technologies.
+The architecture of JARVIS is guided by principles rather than individual technologies.
 
-These decisions define the identity of the project and ensure that future
-development remains consistent with its long-term vision.
+These decisions define the identity of the project and ensure that future development remains consistent with its long-term vision.
