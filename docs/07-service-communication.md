@@ -1,8 +1,5 @@
 # Service Communication
 
-**Version:** 0.1  
-**Status:** Draft – Technology Migration
-
 ## Purpose
 
 The Service Communication layer defines how different modules within JARVIS exchange information while remaining independent from one another.
