@@ -1,12 +1,9 @@
 # System Architecture
 
-Project: JARVIS
-
-Version: 0.1
-
-Status: Draft
-
-Author: Krishna Pranay Danda
+**Project:** JARVIS  
+**Version:** 0.1  
+**Status:** Draft – Technology Migration  
+**Author:** Krishna Pranay Danda
 
 ---
 
@@ -40,34 +37,37 @@ The architecture is designed with the following objectives:
 # 3. High-Level Architecture
 
 ```text
-                 USER
-                   │
-                   ▼
-            React Frontend
-                   │
-                   ▼
-          node+express Backend
-                   │
-        ┌──────────┼────────────┐
-        ▼          ▼            ▼
-     Memory     Planner     Tool Manager
-        │          │            │
-        └──────────┼────────────┘
-                   ▼
-             AI Services
-                   │
-                   ▼
-          Ollama (Qwen/Llama)
-                   │
-                   ▼
-             PostgreSQL
+                         USER
+                           │
+                           ▼
+                    React Frontend
+                           │
+                           ▼
+                 Node.js + Express Backend
+                         (Core)
+                           │
+             ┌─────────────┼─────────────┐
+             ▼             ▼             ▼
+          Memory        Planner      Tool Manager
+             │             │             │
+             └─────────────┼─────────────┘
+                           │
+                           ▼
+                       AI Services
+                           │
+                           ▼
+                    Ollama Runtime
+                     (Qwen / Llama)
+                           │
+                           ▼
+                       MongoDB
 ```
 
-The Spring Boot Backend acts as the central orchestrator of the system.
+The Node.js and Express.js Backend acts as the central orchestrator of the system.
 
 Every request from the user passes through the backend, which decides which modules should participate in fulfilling the request.
 
-Individual modules never control the workflow of the application.
+Individual modules never control the overall workflow of the application.
 
 ---
 
@@ -75,23 +75,23 @@ Individual modules never control the workflow of the application.
 
 ## User
 
-Responsibilities
+**Responsibilities**
 
 - Interacts with JARVIS
 - Provides requests
 - Receives responses
 
-The user communicates only with the frontend.
+The user communicates with JARVIS through the frontend.
 
 ---
 
 ## React Frontend
 
-Technology
+**Technology**
 
 - React
 
-Responsibilities
+**Responsibilities**
 
 - Chat Interface
 - Dashboard
@@ -100,16 +100,20 @@ Responsibilities
 - Notifications
 - Display Results
 
-The frontend is responsible only for presentation and user interaction.
+The frontend is responsible for presentation and user interaction.
 
-It does not contain business logic.
+It communicates with the backend through defined APIs and does not own the core business logic.
 
 ---
 
-## Spring Boot Backend
+## Node.js + Express Backend (Core)
 
+**Technology**
 
-Responsibilities
+- Node.js
+- Express.js
+
+**Responsibilities**
 
 - Request Routing
 - Workflow Orchestration
@@ -120,7 +124,7 @@ Responsibilities
 - API Exposure
 - Error Handling
 
-The backend is the brain of JARVIS.
+The backend acts as the central coordinator of JARVIS.
 
 It coordinates every subsystem but does not perform specialized work itself.
 
@@ -128,7 +132,7 @@ It coordinates every subsystem but does not perform specialized work itself.
 
 ## Memory Module
 
-Responsibilities
+**Responsibilities**
 
 - Store memories
 - Retrieve relevant memories
@@ -145,7 +149,7 @@ Its responsibility is to provide relevant context whenever requested.
 
 ## Planner Module
 
-Responsibilities
+**Responsibilities**
 
 - Analyze goals
 - Break goals into tasks
@@ -161,7 +165,7 @@ It does not execute tasks.
 
 ## Tool Manager
 
-Responsibilities
+**Responsibilities**
 
 - Execute tools
 - Open applications
@@ -173,11 +177,13 @@ Responsibilities
 
 The Tool Manager provides generic capabilities rather than application-specific commands.
 
+Sensitive operations must pass through the security validation process before execution.
+
 ---
 
 ## AI Services
 
-Responsibilities
+**Responsibilities**
 
 - Prompt Construction
 - Context Building
@@ -186,29 +192,37 @@ Responsibilities
 - Model Selection
 - AI Configuration
 
-AI Services perform reasoning only.
+AI Services handle AI-related processing and reasoning.
 
-They do not control application workflow or make business decisions.
+They do not control the overall application workflow or make business decisions.
 
 ---
 
 ## Ollama
 
-Responsibilities
+**Technology**
+
+- Ollama
+
+**Responsibilities**
 
 - Execute language models
-- Natural language understanding
+- Natural Language Understanding
 - Reasoning
-- Code generation
-- Text generation
+- Code Generation
+- Text Generation
 
-Ollama acts as the inference engine responsible for executing AI models.
+Ollama acts as the local inference runtime responsible for executing AI models.
 
 ---
 
-## PostgreSQL
+## MongoDB
 
-Responsibilities
+**Technology**
+
+- MongoDB
+
+**Responsibilities**
 
 - User Information
 - Conversations
@@ -217,13 +231,15 @@ Responsibilities
 - Logs
 - Future Metadata
 
-PostgreSQL acts as the persistent storage layer of JARVIS.
+MongoDB acts as the persistent storage layer of JARVIS.
+
+Database access should be managed through the responsible backend modules rather than directly from the frontend.
 
 ---
 
 # 5. Request Flow
 
-Example Request
+**Example Request**
 
 > "Summarize my DBMS PDF and remember it."
 
@@ -234,7 +250,7 @@ User
 React Frontend
     │
     ▼
-Spring Boot Backend (Core)
+Node.js + Express Backend (Core)
     │
     ▼
 Tool Manager
@@ -264,7 +280,7 @@ Memory Module
 (Store summary)
     │
     ▼
-Spring Boot Backend
+Node.js + Express Backend
     │
     ▼
 React Frontend
@@ -276,13 +292,13 @@ User
 ### Flow Description
 
 1. The user submits a request through the frontend.
-2. The backend analyzes the request and determines the required modules.
+2. The backend receives the request and determines the required modules.
 3. The Tool Manager extracts the PDF contents.
 4. The Memory Module retrieves any relevant past memories.
 5. AI Services build a prompt using both the extracted text and retrieved memories.
 6. Ollama generates the summary.
 7. The backend stores the summary using the Memory Module.
-8. The final response is returned to the user.
+8. The final response is returned to the user through the frontend.
 
 ---
 
@@ -292,14 +308,15 @@ The architecture follows an orchestration pattern.
 
 Communication rules:
 
-- Modules never directly control one another.
+- Modules never directly control the overall application workflow.
 - The Core Backend coordinates every workflow.
-- AI Services perform reasoning only.
+- AI Services handle AI-related processing and reasoning.
 - Memory only manages memories.
 - Planner only creates plans.
 - Tool Manager only executes tools.
 - Security validates sensitive actions before execution.
 - Database access should occur only through the responsible modules.
+- The frontend communicates with the backend through defined APIs.
 
 These rules minimize coupling and improve maintainability.
 
@@ -311,13 +328,9 @@ These rules minimize coupling and improve maintainability.
 
 Each module has one clearly defined responsibility.
 
----
-
 ## Single Responsibility Principle
 
 Every subsystem should have only one primary reason to change.
-
----
 
 ## Low Coupling
 
@@ -325,35 +338,25 @@ Modules communicate through well-defined interfaces.
 
 Internal implementation details remain hidden.
 
----
-
 ## High Cohesion
 
 Responsibilities within a module should be closely related.
-
----
 
 ## Replaceable Components
 
 AI models, databases, and tools should be replaceable without redesigning the architecture.
 
----
-
 ## Orchestration
 
-The backend coordinates workflows.
+The Node.js + Express Backend coordinates workflows.
 
 Modules execute specialized responsibilities.
-
----
 
 ## Local-first Design
 
 User data should remain on the local machine whenever possible.
 
 Cloud services should remain optional.
-
----
 
 ## Safety First
 
@@ -387,6 +390,6 @@ These modules can be added without significantly modifying the existing architec
 
 JARVIS follows a modular, orchestrated architecture where each subsystem performs a specialized responsibility.
 
-The Spring Boot Backend acts as the central coordinator, while independent modules handle memory, planning, tools, AI reasoning, and persistent storage.
+The Node.js + Express Backend acts as the central coordinator, while independent modules handle memory, planning, tools, AI reasoning, and persistent storage through MongoDB.
 
 This architecture promotes scalability, maintainability, flexibility, and long-term evolution while ensuring that individual components remain loosely coupled and independently replaceable.
