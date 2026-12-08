@@ -1,18 +1,13 @@
 # Software Requirements Specification (SRS)
 
-Project: JARVIS
-
-Version: 0.1
-
-Status: Draft
-
-Author: Krishna Pranay Danda
-
+**Project:** JARVIS  
+**Version:** 0.2  
+**Status:** Draft – Technology Migration  
+**Author:** Krishna Pranay Danda
 
 # 1. Project Objective
 
 JARVIS is a personal AI operating system that assists the user in studying, software development, project building, productivity, gaming, content creation, and automation while ensuring privacy and safety.
-
 
 # 2. Functional Requirements
 
@@ -60,7 +55,6 @@ JARVIS is a personal AI operating system that assists the user in studying, soft
 - Editing suggestions.
 - Thumbnail ideas.
 
-
 # 3. Non-Functional Requirements
 
 ## Security
@@ -85,18 +79,17 @@ JARVIS is a personal AI operating system that assists the user in studying, soft
 - Clean code.
 - Proper documentation.
 
----
-
 # 4. Constraints
 
 - Local-first architecture.
 - Open-source LLM support.
-- Java Spring Boot backend.
-- React frontend.
-- FastAPI AI service.
-- PostgreSQL database.
-
----
+- MERN stack backend and frontend:
+  - MongoDB – Database.
+  - Express.js – Backend framework.
+  - React.js – Frontend.
+  - Node.js – JavaScript runtime.
+- Java – Potential supporting technology for deeper operating-system integration.
+- Ollama – Local AI model runtime.
 
 # 5. Future Scope
 
@@ -105,3 +98,4 @@ JARVIS is a personal AI operating system that assists the user in studying, soft
 - Multi-agent system.
 - Smart planning.
 - Computer control.
+- Deeper operating-system integration.
