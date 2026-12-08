@@ -1,16 +1,19 @@
 # AI Services Architecture
 
+**Version:** 0.1  
+**Status:** Draft – Technology Migration
+
 ## Purpose
 
 The AI Service is the intelligence layer of JARVIS.
 
-Its responsibility is to understand user intent, reason about requests,
-generate responses, and assist the Core in making intelligent decisions.
+Its responsibility is to understand user intent, reason about requests, generate responses, and assist the Core in making intelligent decisions.
 
 The AI Service does not control the application directly.
 
-Instead, it provides reasoning capabilities while the Core remains responsible
-for orchestration, validation, and execution.
+Instead, it provides reasoning capabilities while the Core remains responsible for orchestration, validation, and execution.
+
+The AI Service will integrate with the Node.js-based backend while remaining modular enough to support different AI providers and local AI runtimes.
 
 ---
 
@@ -30,11 +33,12 @@ This separation ensures reliability, security, and maintainability.
 
 # High-Level Architecture
 
-```
+```text
                  User Request
                       │
                       ▼
                    Core Engine
+                (Node.js Backend)
                       │
                       ▼
                  AI Service
@@ -67,7 +71,7 @@ The AI Service is responsible for:
 The AI Service is NOT responsible for:
 
 - Executing tools
-- Reading or writing the database
+- Reading or writing the database directly
 - Accessing the operating system
 - Managing memory directly
 - Security validation
@@ -112,6 +116,10 @@ Possible context includes:
 - System state
 - Available tools
 
+The Core provides the relevant context to the AI Service.
+
+The AI Service uses that context for reasoning without directly accessing the underlying systems or database.
+
 ---
 
 ## Response Generator
@@ -150,12 +158,11 @@ The Core validates and executes the plan.
 
 ## Function Calling
 
-When external capabilities are required,
-the AI generates structured requests instead of executing actions directly.
+When external capabilities are required, the AI generates structured requests instead of executing actions directly.
 
 Example:
 
-```
+```json
 {
   "tool": "open_application",
   "application": "chrome"
@@ -168,36 +175,32 @@ The Core validates this request before execution.
 
 # AI Workflow
 
-```
+```text
 User
-
-↓
-
-Core
-
-↓
-
+  │
+  ▼
+Core (Node.js + Express)
+  │
+  ▼
 AI Service
-
-↓
-
-Intent
-
-↓
-
+  │
+  ▼
+Intent / Reasoning
+  │
+  ▼
 Structured Response
-
-↓
-
+  │
+  ▼
 Core Validation
-
-↓
-
+  │
+  ▼
+Tool Manager
+  │
+  ▼
 Tool Execution
-
-↓
-
-Response
+  │
+  ▼
+Response to User
 ```
 
 ---
@@ -211,9 +214,11 @@ Examples:
 - OpenAI
 - Anthropic
 - Google Gemini
-- Local LLMs
+- Local LLMs through runtimes such as Ollama
 
 Changing providers should not require changes to the Core.
+
+The AI Service should provide a consistent interface to the Core regardless of the underlying model provider.
 
 ---
 
@@ -245,6 +250,8 @@ The AI may receive contextual information such as:
 - Current workflow
 
 This allows more accurate and relevant responses.
+
+The Core is responsible for obtaining and supplying the relevant context to the AI Service.
 
 ---
 
@@ -283,8 +290,8 @@ These additions should integrate without changing the Core architecture.
 
 The AI Service is the reasoning engine of JARVIS.
 
-It understands requests, generates intelligent responses, and recommends
-actions, while the Core remains responsible for validation, orchestration,
-and execution.
+It understands requests, generates intelligent responses, and recommends actions, while the Core remains responsible for validation, orchestration, and execution.
+
+The AI Service integrates with the Node.js-based backend while keeping the underlying AI provider replaceable.
 
 This separation ensures that JARVIS remains intelligent, secure, and reliable.
