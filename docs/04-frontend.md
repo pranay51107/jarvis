@@ -1,13 +1,19 @@
 # Frontend Architecture
 
-## Purpose
+**Project:** JARVIS  
+**Version:** 0.1  
+**Status:** Draft – Technology Migration  
+**Author:** Krishna Pranay Danda
+
+---
+
+# Purpose
 
 The frontend is one of the interfaces through which users interact with JARVIS.
 
 JARVIS itself is **not** the frontend application.
 
-JARVIS is designed as a persistent backend service that runs continuously in the
-background. The frontend simply communicates with that service.
+JARVIS is designed as a persistent backend service that runs continuously in the background. The frontend simply communicates with that service.
 
 This design allows multiple clients to communicate with the same JARVIS instance.
 
@@ -15,28 +21,27 @@ This design allows multiple clients to communicate with the same JARVIS instance
 
 # Design Philosophy
 
-JARVIS should feel like an operating system service rather than a traditional
-desktop application.
+JARVIS should feel like an operating system service rather than a traditional desktop application.
 
 The frontend exists only to provide a user interface.
 
-All intelligence, workflows, memory management, and tool execution are handled
-by the backend.
+All intelligence, workflows, memory management, and tool execution are handled by the backend.
 
 ---
 
 # System Architecture
 
-```
+```text id="f7g8j2"
                     User
                       │
                       ▼
-               Frontend Client
+               React Frontend
                       │
                REST API / WebSocket
                       │
                       ▼
-              JARVIS Backend Service
+          Node.js + Express Backend
+                 (JARVIS Core)
       ┌──────────────┼──────────────┐
       │              │              │
       ▼              ▼              ▼
@@ -50,27 +55,27 @@ by the backend.
 
 The frontend communicates with the backend service through APIs.
 
+The backend is responsible for processing requests and coordinating the required modules.
+
 ---
 
 # Future Multi-Client Architecture
 
 The backend is designed to support multiple clients.
 
-```
+```text id="j5y6p1"
                  Desktop UI
-                      │
                       │
         Voice Assistant
                       │
+                 Mobile App
                       │
-           Mobile App
-                      │
-                      │
-         Web Dashboard
+               Web Dashboard
                       │
         ──────────────┼──────────────
                       │
-              JARVIS Backend
+          Node.js + Express Backend
+                 (JARVIS Core)
 ```
 
 Each client communicates with the same backend service.
@@ -97,13 +102,13 @@ The frontend is NOT responsible for:
 - Workflow execution
 - Tool execution
 - Database operations
-- Security logic
+- Backend security logic
 
 ---
 
 # Folder Structure
 
-```
+```text id="m2z8v4"
 frontend/
 │
 ├── public/
@@ -118,8 +123,7 @@ frontend/
 │   ├── store/
 │   ├── utils/
 │   ├── styles/
-│   ├── types/
-│   └── App.tsx
+│   └── App.jsx
 │
 └── package.json
 ```
@@ -128,7 +132,7 @@ frontend/
 
 # Component Architecture
 
-```
+```text id="n8x3c2"
 App
 │
 ├── Sidebar
@@ -150,7 +154,7 @@ Each component has a single responsibility.
 
 # Communication Flow
 
-```
+```text id="r3q7w1"
 User
 
 ↓
@@ -163,11 +167,11 @@ Service Layer
 
 ↓
 
-REST API
+REST API / WebSocket
 
 ↓
 
-JARVIS Backend
+Node.js + Express Backend
 
 ↓
 
@@ -214,8 +218,7 @@ Errors are presented in a user-friendly manner.
 
 # Future Expansion
 
-Since the frontend is only a client, additional interfaces can be added without
-modifying the backend architecture.
+Since the frontend is only a client, additional interfaces can be added without modifying the backend architecture.
 
 Examples:
 
@@ -233,9 +236,6 @@ All future interfaces communicate with the same JARVIS backend service.
 
 The frontend is not JARVIS.
 
-It is one of many possible interfaces that communicate with the persistent
-JARVIS backend service.
+It is one of many possible interfaces that communicate with the persistent JARVIS backend service.
 
-JARVIS is designed as an always-running intelligent service capable of serving
-multiple clients simultaneously, making the frontend only one component of the
-overall ecosystem.
+JARVIS is designed as an always-running intelligent service capable of serving multiple clients simultaneously, making the frontend only one component of the overall ecosystem.
